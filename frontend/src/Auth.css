@@ -1,0 +1,250 @@
+
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: #f5f7fb;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 430px;
+  padding: 38px;
+  background: #ffffff;
+  border: 1px solid #e5e9f0;
+  border-radius: 18px;
+  box-shadow: 0 12px 40px rgba(20, 35, 60, 0.08);
+}
+
+.auth-logo {
+  margin-bottom: 28px;
+  color: #243b60;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.auth-card h1 {
+  margin: 0 0 8px;
+  color: #17243a;
+  font-size: 27px;
+}
+
+.auth-card > p {
+  margin: 0 0 28px;
+  color: #718096;
+  font-size: 14px;
+}
+
+.auth-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.auth-card label {
+  margin-top: 8px;
+  color: #34445c;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.auth-card input {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #dce2eb;
+  border-radius: 9px;
+  outline: none;
+  background: #ffffff;
+  color: #17243a;
+  font-size: 14px;
+}
+
+.auth-card input:focus {
+  border-color: #426a9d;
+  box-shadow: 0 0 0 3px rgba(66, 106, 157, 0.12);
+}
+
+.auth-card form > button {
+  margin-top: 14px;
+  padding: 14px;
+  border: none;
+  border-radius: 9px;
+  background: #243b60;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.auth-card form > button:hover {
+  background: #304f7d;
+}
+
+.auth-card button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.auth-footer {
+  margin-top: 24px;
+  color: #718096;
+  font-size: 13px;
+  text-align: center;
+}
+
+.auth-footer button {
+  padding: 0;
+  border: none;
+  background: none;
+  color: #315d91;
+  font-weight: 700;
+}
+
+.auth-error,
+.auth-success {
+  padding: 11px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.auth-error {
+  background: #fff0f0;
+  color: #b42318;
+}
+
+.auth-success {
+  background: #eaf8ef;
+  color: #187443;
+}
+
+.auth-loading {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5f7fb;
+  color: #34445c;
+}
+
+.sesion-header {
+  min-height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 24px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e9f0;
+  color: #34445c;
+  font-size: 13px;
+}
+
+.sesion-header button {
+  padding: 9px 14px;
+  border: 1px solid #dce2eb;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #34445c;
+  font-weight: 600;
+}
+
+.sesion-header button:hover {
+  background: #f1f4f8;
+}
+
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 26px 22px;
+  }
+
+  .sesion-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+
+.usuarios-container {
+  min-height: calc(100vh - 55px);
+  padding: 40px 24px;
+  background: #f5f7fb;
+}
+
+.usuarios-card {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 32px;
+  background: #ffffff;
+  border: 1px solid #e5e9f0;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(20, 35, 60, 0.06);
+}
+
+.usuarios-card h2 {
+  margin: 0 0 8px;
+  color: #17243a;
+}
+
+.usuarios-card p {
+  margin-bottom: 24px;
+  color: #718096;
+  font-size: 14px;
+}
+
+.usuarios-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.usuarios-card label {
+  margin-top: 8px;
+  color: #34445c;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.usuarios-card input,
+.usuarios-card select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #dce2eb;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #17243a;
+  font: inherit;
+}
+
+.usuarios-card form > button {
+  margin-top: 14px;
+  padding: 13px;
+  border: none;
+  border-radius: 8px;
+  background: #243b60;
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.usuarios-card form > button:hover {
+  background: #304f7d;
+}
+
+.sesion-acciones {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+@media (max-width: 480px) {
+  .usuarios-card {
+    padding: 24px 18px;
+  }
+
+  .sesion-acciones {
+    flex-wrap: wrap;
+  }
+}

@@ -1,14 +1,20 @@
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Depends
 
 from app.database import conectar
 from app.schemas.producto import ProductoCrear, ProductoRespuesta
+from app.api.autenticacion import (
+    obtener_usuario_actual,
+    verificar_administrador
+)
 
 router = APIRouter(prefix="/productos", tags=["Productos"])
 
 
 @router.get("/", response_model=list[ProductoRespuesta])
-def listar_productos():
+def listar_productos(
+    usuario=Depends(obtener_usuario_actual)
+):
     conexion = conectar()
 
     try:
@@ -23,7 +29,10 @@ def listar_productos():
 
 
 @router.post("/", response_model=ProductoRespuesta, status_code=201)
-def crear_producto(datos: ProductoCrear):
+def crear_producto(
+    datos: ProductoCrear,
+    administrador=Depends(verificar_administrador)
+):
     conexion = conectar()
 
     try:
@@ -54,7 +63,10 @@ def crear_producto(datos: ProductoCrear):
 
 
 @router.get("/{producto_id}", response_model=ProductoRespuesta)
-def obtener_producto(producto_id: int):
+def obtener_producto(
+    producto_id: int,
+    usuario=Depends(obtener_usuario_actual)
+):
     conexion = conectar()
 
     try:

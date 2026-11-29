@@ -168,6 +168,20 @@ def inicializar_db():
             )
         """)
 
+        # Usuarios del sistema
+        conexion.execute("""
+            CREATE TABLE IF NOT EXISTS usuarios (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                nombre TEXT NOT NULL,
+                email TEXT NOT NULL UNIQUE,
+                password_hash TEXT NOT NULL,
+                rol TEXT NOT NULL DEFAULT 'usuario'
+                    CHECK(rol IN ('admin', 'usuario')),
+                activo INTEGER NOT NULL DEFAULT 1,
+                fecha_creacion TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+            )
+        """)
+
         conexion.commit()
 
     finally:

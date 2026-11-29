@@ -12,7 +12,8 @@ from app.api import (
     costos,
     oportunidades,
     comtrade,
-    analisis_oportunidades
+    analisis_oportunidades,
+    autenticacion
 )
 
 from app.database import inicializar_db
@@ -41,6 +42,9 @@ app.add_middleware(
 def iniciar_base_datos():
     inicializar_db()
 
+
+# Rutas de la API
+app.include_router(autenticacion.router)
 
 app.include_router(productos.router)
 app.include_router(proveedores.router)
