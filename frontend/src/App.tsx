@@ -1378,186 +1378,293 @@ function App() {
             </>
           ) : seccionActiva === 'Proveedores' ? (
             <>
-              <section className="welcome-section">
-                <div>
-                  <span className="eyebrow">RED COMERCIAL</span>
-                  <h2>Proveedores</h2>
-                  <p>Consultá los proveedores registrados y agregá nuevos contactos comerciales.</p>
-                </div>
-              </section>
+              <div className="supplier-module">
+                <section className="supplier-hero">
+                  <div className="supplier-hero-copy">
+                    <span className="supplier-kicker">IMPORTARADAR / RED COMERCIAL</span>
+                    <h2>Proveedores</h2>
+                    <p>Gestioná tus socios comerciales y mantené centralizada la información de contacto.</p>
+                    <div className="supplier-hero-meta">
+                      <span>◆ {proveedores.length} registros en el sistema</span>
+                      <span>● Directorio comercial</span>
+                    </div>
+                  </div>
+                  <div className="supplier-hero-mark" aria-hidden="true">IR<span>NETWORK</span></div>
+                </section>
 
-              <section className="panel" style={{ padding: '24px', marginBottom: '24px' }}>
-                <div className="panel-heading">
-                  <div>
-                    <h3>Registrar proveedor</h3>
-                    <p>Completá los datos de contacto del proveedor.</p>
-                  </div>
-                </div>
-                <form onSubmit={crearProveedor} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px', marginTop: '20px' }}>
-                  <label style={{ display: 'grid', gap: '7px', fontWeight: 600, fontSize: '14px' }}>
-                    Nombre *
-                    <input required minLength={2} maxLength={100} value={formularioProveedor.nombre} onChange={(e) => manejarCambioProveedor('nombre', e.target.value)} placeholder="Nombre de la empresa o proveedor" style={estiloCampoProducto} />
-                  </label>
-                  <label style={{ display: 'grid', gap: '7px', fontWeight: 600, fontSize: '14px' }}>
-                    País *
-                    <input required minLength={2} maxLength={80} value={formularioProveedor.pais} onChange={(e) => manejarCambioProveedor('pais', e.target.value)} placeholder="País de origen" style={estiloCampoProducto} />
-                  </label>
-                  <label style={{ display: 'grid', gap: '7px', fontWeight: 600, fontSize: '14px' }}>
-                    Contacto *
-                    <input required minLength={2} maxLength={100} value={formularioProveedor.contacto} onChange={(e) => manejarCambioProveedor('contacto', e.target.value)} placeholder="Persona de contacto" style={estiloCampoProducto} />
-                  </label>
-                  <label style={{ display: 'grid', gap: '7px', fontWeight: 600, fontSize: '14px' }}>
-                    Correo electrónico (opcional)
-                    <input type="email" value={formularioProveedor.email} onChange={(e) => manejarCambioProveedor('email', e.target.value)} placeholder="contacto@empresa.com" style={estiloCampoProducto} />
-                  </label>
-                  <div style={{ gridColumn: '1 / -1', display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
-                    <button type="submit" disabled={guardandoProveedor} style={estiloBotonProducto}>
-                      {guardandoProveedor ? 'Guardando...' : '+ Registrar proveedor'}
-                    </button>
-                    {mensajeProveedor && <span style={{ color: '#15803d', fontSize: '14px' }}>{mensajeProveedor}</span>}
-                    {errorProveedores && <span role="alert" style={{ color: '#dc2626', fontSize: '14px' }}>{errorProveedores}</span>}
-                  </div>
-                </form>
-              </section>
+                <section className="supplier-workspace">
+                  <div className="supplier-form-card">
+                    <div className="supplier-section-heading">
+                      <div>
+                        <span className="supplier-step">01 / ALTA COMERCIAL</span>
+                        <h3>Incorporar proveedor</h3>
+                        <p>Registrá la empresa y su principal referente.</p>
+                      </div>
+                      <span className="supplier-heading-icon" aria-hidden="true">＋</span>
+                    </div>
 
-              <section className="panel bottom-panel" style={{ padding: '24px' }}>
-                <div className="panel-heading">
-                  <div>
-                    <h3>Proveedores registrados</h3>
-                    <p>{proveedores.length} proveedor(es) en el sistema</p>
+                    <form className="supplier-form" onSubmit={crearProveedor}>
+                      <div className="supplier-fields-grid">
+                        <label className="supplier-field supplier-field-wide">
+                          <span>Nombre de la empresa <b>*</b></span>
+                          <input
+                            required
+                            minLength={2}
+                            maxLength={100}
+                            value={formularioProveedor.nombre}
+                            onChange={(e) => manejarCambioProveedor('nombre', e.target.value)}
+                            placeholder="Ej. Shanghai Trading Co."
+                          />
+                          <small>Razón social o nombre comercial del proveedor.</small>
+                        </label>
+
+                        <label className="supplier-field">
+                          <span>País de origen <b>*</b></span>
+                          <input
+                            required
+                            minLength={2}
+                            maxLength={80}
+                            value={formularioProveedor.pais}
+                            onChange={(e) => manejarCambioProveedor('pais', e.target.value)}
+                            placeholder="Ej. China"
+                          />
+                        </label>
+
+                        <label className="supplier-field">
+                          <span>Persona de contacto <b>*</b></span>
+                          <input
+                            required
+                            minLength={2}
+                            maxLength={100}
+                            value={formularioProveedor.contacto}
+                            onChange={(e) => manejarCambioProveedor('contacto', e.target.value)}
+                            placeholder="Nombre del referente"
+                          />
+                        </label>
+
+                        <label className="supplier-field supplier-field-wide">
+                          <span>Correo electrónico <em>OPCIONAL</em></span>
+                          <input
+                            type="email"
+                            value={formularioProveedor.email}
+                            onChange={(e) => manejarCambioProveedor('email', e.target.value)}
+                            placeholder="contacto@empresa.com"
+                          />
+                        </label>
+                      </div>
+
+                      <div className="supplier-form-bottom">
+                        <p><b>*</b> Información obligatoria</p>
+                        <button type="submit" disabled={guardandoProveedor}>
+                          {guardandoProveedor ? 'Guardando proveedor…' : '＋ Registrar proveedor'}
+                        </button>
+                      </div>
+
+                      {mensajeProveedor && <div className="supplier-feedback success" role="status">✓ {mensajeProveedor}</div>}
+                      {errorProveedores && <div className="supplier-feedback error" role="alert">{errorProveedores}</div>}
+                    </form>
                   </div>
-                </div>
-                {errorProveedores && (
-                  <p role="alert" style={{ color: '#dc2626', marginBottom: '12px' }}>{errorProveedores}</p>
-                )}
-                <div className="tabla-evolucion" style={{ overflowX: 'auto' }}>
-                  <table style={{ width: '100%', minWidth: '700px', borderCollapse: 'collapse' }}>
-                    <thead>
-                      <tr>
-                        <th>ID</th>
-                        <th>Nombre</th>
-                        <th>País</th>
-                        <th>Contacto</th>
-                        <th>Email</th>
-                        <th>Estado</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {cargandoProveedores ? (
-                        <tr><td colSpan={6} style={{ textAlign: 'center', padding: '20px' }}>Cargando proveedores...</td></tr>
-                      ) : proveedores.length === 0 ? (
-                        <tr><td colSpan={6} style={{ textAlign: 'center', padding: '20px' }}>{errorProveedores ? 'No se pudieron cargar los proveedores.' : 'Todavía no hay proveedores registrados. Agregá el primero con el formulario de arriba.'}</td></tr>
-                      ) : (
-                        proveedores.map((proveedor) => (
-                          <tr key={proveedor.id}>
-                            <td>{proveedor.id}</td>
-                            <td><strong>{proveedor.nombre}</strong></td>
-                            <td>{proveedor.pais}</td>
-                            <td>{proveedor.contacto}</td>
-                            <td>{proveedor.email || '—'}</td>
-                            <td>{proveedor.activo ? 'Activo' : 'Inactivo'}</td>
-                          </tr>
-                        ))
-                      )}
-                    </tbody>
-                  </table>
-                </div>
-              </section>
+
+                  <aside className="supplier-preview">
+                    <div className="supplier-preview-top">
+                      <span>FICHA DE PROVEEDOR</span>
+                      <span className="supplier-live">● PREVISUALIZACIÓN</span>
+                    </div>
+                    <div className="supplier-preview-symbol">IR</div>
+                    <span className="supplier-preview-caption">SOCIO COMERCIAL / BORRADOR</span>
+                    <h3>{formularioProveedor.nombre.trim() || 'Nombre de la empresa'}</h3>
+                    <div className="supplier-preview-country">
+                      <span>PAÍS DE OPERACIÓN</span>
+                      <strong>{formularioProveedor.pais.trim() || 'A definir'}</strong>
+                    </div>
+                    <div className="supplier-preview-contact">
+                      <span>REFERENTE COMERCIAL</span>
+                      <strong>{formularioProveedor.contacto.trim() || 'Sin asignar'}</strong>
+                    </div>
+                    <div className="supplier-preview-contact">
+                      <span>CORREO DE CONTACTO</span>
+                      <strong>{formularioProveedor.email.trim() || 'No informado'}</strong>
+                    </div>
+                    <div className="supplier-preview-status"><i /> Pendiente de registro</div>
+                    <p className="supplier-preview-note">La ficha se incorpora al directorio cuando confirmes el registro.</p>
+                  </aside>
+                </section>
+
+                <section className="supplier-directory">
+                  <div className="supplier-directory-heading">
+                    <div>
+                      <span className="supplier-step">02 / DIRECTORIO</span>
+                      <h3>Red de proveedores</h3>
+                      <p>Empresas y contactos comerciales registrados.</p>
+                    </div>
+                    <div className="supplier-count">
+                      <strong>{proveedores.length}</strong>
+                      <span>PROVEEDORES</span>
+                    </div>
+                  </div>
+
+                  {errorProveedores && <p className="supplier-directory-error" role="alert">{errorProveedores}</p>}
+
+                  <div className="supplier-table-wrap">
+                    <table className="supplier-table">
+                      <thead>
+                        <tr>
+                          <th>ID</th>
+                          <th>EMPRESA</th>
+                          <th>PAÍS</th>
+                          <th>CONTACTO</th>
+                          <th>CORREO</th>
+                          <th>ESTADO</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {cargandoProveedores ? (
+                          <tr><td colSpan={6} className="supplier-empty">Cargando proveedores…</td></tr>
+                        ) : proveedores.length === 0 ? (
+                          <tr><td colSpan={6} className="supplier-empty">{errorProveedores ? 'No se pudieron cargar los proveedores.' : 'Todavía no hay proveedores registrados. Incorporá el primero desde el formulario.'}</td></tr>
+                        ) : (
+                          proveedores.map((proveedor) => (
+                            <tr key={proveedor.id}>
+                              <td className="supplier-id">#{proveedor.id}</td>
+                              <td><strong>{proveedor.nombre}</strong></td>
+                              <td>{proveedor.pais}</td>
+                              <td>{proveedor.contacto}</td>
+                              <td>{proveedor.email || '—'}</td>
+                              <td><span className={`supplier-status ${proveedor.activo ? 'active' : 'inactive'}`}>{proveedor.activo ? 'Activo' : 'Inactivo'}</span></td>
+                            </tr>
+                          ))
+                        )}
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              </div>
             </>
           ) : seccionActiva === 'Cotizaciones' ? (
             <>
-              <section className="welcome-section">
+              <section className="welcome-section cotizaciones-welcome">
                 <div>
                   <span className="eyebrow">GESTIÓN DE PRECIOS</span>
                   <h2>Cotizaciones</h2>
                   <p>Registrá y consultá ofertas comerciales vinculadas a productos y proveedores.</p>
                 </div>
+                <div className="cotizaciones-counter">
+                  <span>Cotizaciones registradas</span>
+                  <strong>{cotizaciones.length}</strong>
+                </div>
               </section>
 
-              <section className="panel" style={{ padding: '24px', marginBottom: '24px' }}>
+              <section className="panel cotizaciones-form-panel">
                 <div className="panel-heading">
                   <div>
+                    <span className="cotizaciones-section-label">NUEVA OPERACIÓN</span>
                     <h3>Registrar cotización</h3>
-                    <p>Seleccioná un producto y un proveedor, e ingresá las condiciones de la oferta.</p>
+                    <p>Completá los datos comerciales de la oferta recibida.</p>
                   </div>
+                  <div className="cotizaciones-heading-icon">＄</div>
                 </div>
-                <form onSubmit={crearCotizacion} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '16px', marginTop: '20px' }}>
-                  <label style={{ display: 'grid', gap: '7px', fontWeight: 600, fontSize: '14px' }}>
-                    Producto *
-                    <select required value={formularioCotizacion.producto_id} onChange={(e) => manejarCambioCotizacion('producto_id', e.target.value)} style={estiloCampoProducto}>
-                      <option value="">Seleccioná un producto</option>
-                      {productos.filter((producto) => producto.activo).map((producto) => <option key={producto.id} value={producto.id}>{producto.nombre} (ID: {producto.id})</option>)}
-                    </select>
-                  </label>
-                  <label style={{ display: 'grid', gap: '7px', fontWeight: 600, fontSize: '14px' }}>
-                    Proveedor *
-                    <select required value={formularioCotizacion.proveedor_id} onChange={(e) => manejarCambioCotizacion('proveedor_id', e.target.value)} style={estiloCampoProducto}>
-                      <option value="">Seleccioná un proveedor</option>
-                      {proveedores.filter((proveedor) => proveedor.activo).map((proveedor) => <option key={proveedor.id} value={proveedor.id}>{proveedor.nombre} (ID: {proveedor.id})</option>)}
-                    </select>
-                  </label>
-                  <label style={{ display: 'grid', gap: '7px', fontWeight: 600, fontSize: '14px' }}>
-                    Precio unitario *
-                    <input required type="number" min="0.01" step="0.01" value={formularioCotizacion.precio_unitario} onChange={(e) => manejarCambioCotizacion('precio_unitario', e.target.value)} placeholder="Ej. 125.50" style={estiloCampoProducto} />
-                  </label>
-                  <label style={{ display: 'grid', gap: '7px', fontWeight: 600, fontSize: '14px' }}>
-                    Moneda *
-                    <input required minLength={3} maxLength={10} value={formularioCotizacion.moneda} onChange={(e) => manejarCambioCotizacion('moneda', e.target.value)} placeholder="USD" style={estiloCampoProducto} />
-                  </label>
-                  <label style={{ display: 'grid', gap: '7px', fontWeight: 600, fontSize: '14px' }}>
-                    Cantidad mínima *
-                    <input required type="number" min="1" step="1" value={formularioCotizacion.cantidad_minima} onChange={(e) => manejarCambioCotizacion('cantidad_minima', e.target.value)} placeholder="Ej. 100" style={estiloCampoProducto} />
-                  </label>
-                  <label style={{ display: 'grid', gap: '7px', fontWeight: 600, fontSize: '14px' }}>
-                    Fecha de emisión
-                    <input type="date" value={formularioCotizacion.fecha_emision} onChange={(e) => manejarCambioCotizacion('fecha_emision', e.target.value)} style={estiloCampoProducto} />
-                  </label>
-                  <label style={{ display: 'grid', gap: '7px', fontWeight: 600, fontSize: '14px' }}>
-                    Fecha de vencimiento
-                    <input type="date" min={formularioCotizacion.fecha_emision || undefined} value={formularioCotizacion.fecha_vencimiento} onChange={(e) => manejarCambioCotizacion('fecha_vencimiento', e.target.value)} style={estiloCampoProducto} />
-                  </label>
-                  <div style={{ gridColumn: '1 / -1', display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
-                    <button type="submit" disabled={guardandoCotizacion || productos.filter((p) => p.activo).length === 0 || proveedores.filter((p) => p.activo).length === 0} style={estiloBotonProducto}>
+
+                <form onSubmit={crearCotizacion} className="cotizaciones-form">
+                  <div className="cotizaciones-form-grid">
+                    <label className="cotizaciones-field">
+                      <span>Producto <b>*</b></span>
+                      <select required value={formularioCotizacion.producto_id} onChange={(e) => manejarCambioCotizacion('producto_id', e.target.value)} style={estiloCampoProducto}>
+                        <option value="">Seleccioná un producto</option>
+                        {productos.filter((producto) => producto.activo).map((producto) => (
+                          <option key={producto.id} value={producto.id}>{producto.nombre} (ID: {producto.id})</option>
+                        ))}
+                      </select>
+                    </label>
+
+                    <label className="cotizaciones-field">
+                      <span>Proveedor <b>*</b></span>
+                      <select required value={formularioCotizacion.proveedor_id} onChange={(e) => manejarCambioCotizacion('proveedor_id', e.target.value)} style={estiloCampoProducto}>
+                        <option value="">Seleccioná un proveedor</option>
+                        {proveedores.filter((proveedor) => proveedor.activo).map((proveedor) => (
+                          <option key={proveedor.id} value={proveedor.id}>{proveedor.nombre} (ID: {proveedor.id})</option>
+                        ))}
+                      </select>
+                    </label>
+
+                    <label className="cotizaciones-field">
+                      <span>Precio unitario <b>*</b></span>
+                      <input required type="number" min="0.01" step="0.01" value={formularioCotizacion.precio_unitario} onChange={(e) => manejarCambioCotizacion('precio_unitario', e.target.value)} placeholder="Ej. 125.50" style={estiloCampoProducto} />
+                    </label>
+
+                    <label className="cotizaciones-field">
+                      <span>Moneda <b>*</b></span>
+                      <input required minLength={3} maxLength={10} value={formularioCotizacion.moneda} onChange={(e) => manejarCambioCotizacion('moneda', e.target.value)} placeholder="USD" style={estiloCampoProducto} />
+                    </label>
+
+                    <label className="cotizaciones-field">
+                      <span>Cantidad mínima <b>*</b></span>
+                      <input required type="number" min="1" step="1" value={formularioCotizacion.cantidad_minima} onChange={(e) => manejarCambioCotizacion('cantidad_minima', e.target.value)} placeholder="Ej. 100" style={estiloCampoProducto} />
+                    </label>
+
+                    <label className="cotizaciones-field">
+                      <span>Fecha de emisión</span>
+                      <input type="date" value={formularioCotizacion.fecha_emision} onChange={(e) => manejarCambioCotizacion('fecha_emision', e.target.value)} style={estiloCampoProducto} />
+                    </label>
+
+                    <label className="cotizaciones-field">
+                      <span>Fecha de vencimiento</span>
+                      <input type="date" min={formularioCotizacion.fecha_emision || undefined} value={formularioCotizacion.fecha_vencimiento} onChange={(e) => manejarCambioCotizacion('fecha_vencimiento', e.target.value)} style={estiloCampoProducto} />
+                    </label>
+                  </div>
+
+                  <div className="cotizaciones-form-footer">
+                    <div className="cotizaciones-feedback">
+                      {mensajeCotizacion && <span className="cotizaciones-success">{mensajeCotizacion}</span>}
+                      {errorCotizaciones && <span className="cotizaciones-error" role="alert">{errorCotizaciones}</span>}
+                      {(productos.filter((p) => p.activo).length === 0 || proveedores.filter((p) => p.activo).length === 0) && (
+                        <span className="cotizaciones-hint">Necesitás al menos un producto activo y un proveedor activo para registrar una cotización.</span>
+                      )}
+                    </div>
+                    <button type="submit" disabled={guardandoCotizacion || productos.filter((p) => p.activo).length === 0 || proveedores.filter((p) => p.activo).length === 0} className="cotizaciones-submit">
                       {guardandoCotizacion ? 'Guardando...' : '+ Registrar cotización'}
                     </button>
-                    {mensajeCotizacion && <span style={{ color: '#15803d', fontSize: '14px' }}>{mensajeCotizacion}</span>}
-                    {errorCotizaciones && <span role="alert" style={{ color: '#dc2626', fontSize: '14px' }}>{errorCotizaciones}</span>}
-                    {(productos.filter((p) => p.activo).length === 0 || proveedores.filter((p) => p.activo).length === 0) && <span style={{ color: '#64748b', fontSize: '13px' }}>Necesitás al menos un producto activo y un proveedor activo para registrar una cotización.</span>}
                   </div>
                 </form>
               </section>
 
-              <section className="panel bottom-panel" style={{ padding: '24px' }}>
-                <div className="panel-heading">
+              <section className="panel cotizaciones-list-panel">
+                <div className="panel-heading cotizaciones-list-heading">
                   <div>
+                    <span className="cotizaciones-section-label">HISTORIAL COMERCIAL</span>
                     <h3>Cotizaciones registradas</h3>
-                    <p>{cotizaciones.length} cotización(es) en el sistema</p>
+                    <p>Listado de ofertas ingresadas en el sistema.</p>
                   </div>
+                  <span className="cotizaciones-total">{cotizaciones.length} registros</span>
                 </div>
-                {errorCotizaciones && <p role="alert" style={{ color: '#dc2626', marginBottom: '12px' }}>{errorCotizaciones}</p>}
-                <div className="tabla-evolucion" style={{ overflowX: 'auto' }}>
-                  <table style={{ width: '100%', minWidth: '950px', borderCollapse: 'collapse' }}>
+
+                {errorCotizaciones && <p className="cotizaciones-error" role="alert">{errorCotizaciones}</p>}
+
+                <div className="tabla-evolucion cotizaciones-table-wrap">
+                  <table className="cotizaciones-table">
                     <thead>
                       <tr>
-                        <th>ID</th><th>Producto</th><th>Proveedor</th><th>Precio unitario</th><th>Moneda</th><th>Cantidad mínima</th><th>Emisión</th><th>Vencimiento</th>
+                        <th>ID</th><th>Producto</th><th>Proveedor</th><th>Precio unitario</th>
+                        <th>Moneda</th><th>Cantidad mínima</th><th>Emisión</th><th>Vencimiento</th>
                       </tr>
                     </thead>
                     <tbody>
                       {cargandoCotizaciones ? (
-                        <tr><td colSpan={8} style={{ textAlign: 'center', padding: '20px' }}>Cargando cotizaciones...</td></tr>
+                        <tr><td colSpan={8} className="cotizaciones-empty">Cargando cotizaciones...</td></tr>
                       ) : cotizaciones.length === 0 ? (
-                        <tr><td colSpan={8} style={{ textAlign: 'center', padding: '20px' }}>{errorCotizaciones ? 'No se pudieron cargar las cotizaciones.' : 'Todavía no hay cotizaciones registradas. Agregá la primera con el formulario de arriba.'}</td></tr>
+                        <tr><td colSpan={8} className="cotizaciones-empty">
+                          {errorCotizaciones ? 'No se pudieron cargar las cotizaciones.' : 'Todavía no hay cotizaciones registradas. Agregá la primera con el formulario de arriba.'}
+                        </td></tr>
                       ) : (
                         cotizaciones.map((cotizacion) => {
                           const producto = productos.find((item) => item.id === cotizacion.producto_id)
                           const proveedor = proveedores.find((item) => item.id === cotizacion.proveedor_id)
                           return (
                             <tr key={cotizacion.id}>
-                              <td>{cotizacion.id}</td>
+                              <td><span className="cotizaciones-id">#{cotizacion.id}</span></td>
                               <td><strong>{producto?.nombre || `Producto #${cotizacion.producto_id}`}</strong></td>
                               <td>{proveedor?.nombre || `Proveedor #${cotizacion.proveedor_id}`}</td>
-                              <td>{new Intl.NumberFormat('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(cotizacion.precio_unitario)}</td>
-                              <td>{cotizacion.moneda}</td>
+                              <td className="cotizaciones-price">{new Intl.NumberFormat('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(cotizacion.precio_unitario)}</td>
+                              <td><span className="cotizaciones-currency">{cotizacion.moneda}</span></td>
                               <td>{cotizacion.cantidad_minima}</td>
                               <td>{cotizacion.fecha_emision || '—'}</td>
                               <td>{cotizacion.fecha_vencimiento || '—'}</td>
@@ -1572,128 +1679,151 @@ function App() {
             </>
           ) : seccionActiva === 'Órdenes' ? (
             <>
-              <section className="welcome-section">
+              <section className="welcome-section ordenes-welcome">
                 <div>
                   <span className="eyebrow">GESTIÓN DE COMPRAS</span>
                   <h2>Órdenes de importación</h2>
                   <p>Creá órdenes con uno o varios productos y seguí su estado.</p>
                 </div>
+                <div className="ordenes-counter">
+                  <span>Órdenes registradas</span>
+                  <strong>{ordenes.length}</strong>
+                </div>
               </section>
 
-              <section className="panel" style={{ padding: '24px', marginBottom: '24px' }}>
-                <div className="panel-heading">
+              <section className="panel ordenes-form-panel">
+                <div className="panel-heading ordenes-panel-heading">
                   <div>
+                    <span className="ordenes-section-label">NUEVA OPERACIÓN</span>
                     <h3>Registrar orden</h3>
-                    <p>Seleccioná proveedor, fecha y agregá al menos un producto.</p>
+                    <p>Seleccioná proveedor, fecha y agregá los productos de la compra.</p>
                   </div>
+                  <div className="ordenes-heading-icon">↗</div>
                 </div>
 
-                <form onSubmit={crearOrden} style={{ display: 'grid', gap: '18px', marginTop: '20px' }}>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px' }}>
-                    <label style={{ display: 'grid', gap: '7px', fontWeight: 600, fontSize: '14px' }}>
-                      Proveedor *
+                <form onSubmit={crearOrden} className="ordenes-form">
+                  <div className="ordenes-main-grid">
+                    <label className="ordenes-field">
+                      <span>Proveedor <b>*</b></span>
                       <select required value={formularioOrden.proveedor_id} onChange={(e) => setFormularioOrden((actual) => ({ ...actual, proveedor_id: e.target.value }))} style={estiloCampoProducto}>
                         <option value="">Seleccioná un proveedor</option>
                         {proveedores.filter((p) => p.activo).map((p) => <option key={p.id} value={p.id}>{p.nombre} (ID: {p.id})</option>)}
                       </select>
                     </label>
-                    <label style={{ display: 'grid', gap: '7px', fontWeight: 600, fontSize: '14px' }}>
-                      Fecha *
+
+                    <label className="ordenes-field">
+                      <span>Fecha <b>*</b></span>
                       <input required type="date" value={formularioOrden.fecha} onChange={(e) => setFormularioOrden((actual) => ({ ...actual, fecha: e.target.value }))} style={estiloCampoProducto} />
                     </label>
-                    <label style={{ display: 'grid', gap: '7px', fontWeight: 600, fontSize: '14px' }}>
-                      Estado inicial
+
+                    <label className="ordenes-field">
+                      <span>Estado inicial</span>
                       <select value={formularioOrden.estado} onChange={(e) => setFormularioOrden((actual) => ({ ...actual, estado: e.target.value }))} style={estiloCampoProducto}>
                         {estadosOrden.map((estado) => <option key={estado} value={estado}>{estado}</option>)}
                       </select>
                     </label>
                   </div>
 
-                  <div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', flexWrap: 'wrap', marginBottom: '12px' }}>
-                      <strong>Productos de la orden</strong>
-                      <button type="button" onClick={agregarLineaOrden} style={{ ...estiloBotonProducto, background: '#e8efff', color: '#2457d6' }}>+ Agregar producto</button>
+                  <div className="ordenes-products-section">
+                    <div className="ordenes-products-heading">
+                      <div>
+                        <h4>Productos de la orden</h4>
+                        <p>Agregá uno o varios artículos con su cantidad y precio.</p>
+                      </div>
+                      <button type="button" onClick={agregarLineaOrden} className="ordenes-add-product">+ Agregar producto</button>
                     </div>
-                    <div style={{ display: 'grid', gap: '12px' }}>
+
+                    <div className="ordenes-lines">
                       {formularioOrden.productos.map((linea, indice) => (
-                        <div key={indice} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '12px', padding: '14px', border: '1px solid #e1e7ef', borderRadius: '10px' }}>
-                          <label style={{ display: 'grid', gap: '6px', fontSize: '13px', fontWeight: 600 }}>
-                            Producto *
+                        <div className="ordenes-line-card" key={indice}>
+                          <div className="ordenes-line-number">{String(indice + 1).padStart(2, '0')}</div>
+                          <label className="ordenes-field">
+                            <span>Producto <b>*</b></span>
                             <select required value={linea.producto_id} onChange={(e) => actualizarLineaOrden(indice, 'producto_id', e.target.value)} style={estiloCampoProducto}>
-                              <option value="">Seleccioná</option>
+                              <option value="">Seleccioná un producto</option>
                               {productos.filter((p) => p.activo).map((p) => <option key={p.id} value={p.id}>{p.nombre}</option>)}
                             </select>
                           </label>
-                          <label style={{ display: 'grid', gap: '6px', fontSize: '13px', fontWeight: 600 }}>
-                            Cantidad *
+                          <label className="ordenes-field">
+                            <span>Cantidad <b>*</b></span>
                             <input required type="number" min="1" step="1" value={linea.cantidad} onChange={(e) => actualizarLineaOrden(indice, 'cantidad', e.target.value)} style={estiloCampoProducto} />
                           </label>
-                          <label style={{ display: 'grid', gap: '6px', fontSize: '13px', fontWeight: 600 }}>
-                            Precio unitario *
+                          <label className="ordenes-field">
+                            <span>Precio unitario <b>*</b></span>
                             <input required type="number" min="0" step="0.01" value={linea.precio_unitario} onChange={(e) => actualizarLineaOrden(indice, 'precio_unitario', e.target.value)} style={estiloCampoProducto} />
                           </label>
-                          <label style={{ display: 'grid', gap: '6px', fontSize: '13px', fontWeight: 600 }}>
-                            Moneda *
+                          <label className="ordenes-field">
+                            <span>Moneda <b>*</b></span>
                             <input required minLength={3} maxLength={10} value={linea.moneda} onChange={(e) => actualizarLineaOrden(indice, 'moneda', e.target.value)} style={estiloCampoProducto} />
                           </label>
-                          <div style={{ display: 'flex', alignItems: 'end' }}>
-                            <button type="button" disabled={formularioOrden.productos.length === 1} onClick={() => quitarLineaOrden(indice)} style={{ ...estiloBotonProducto, background: '#fee2e2', color: '#b91c1c', width: '100%' }}>Quitar</button>
-                          </div>
+                          <button type="button" disabled={formularioOrden.productos.length === 1} onClick={() => quitarLineaOrden(indice)} className="ordenes-remove-product">Quitar</button>
                         </div>
                       ))}
                     </div>
                   </div>
 
-                  <label style={{ display: 'grid', gap: '7px', fontWeight: 600, fontSize: '14px' }}>
-                    Observaciones (opcional)
+                  <label className="ordenes-field ordenes-observations">
+                    <span>Observaciones <small>(opcional)</small></span>
                     <textarea rows={3} value={formularioOrden.observaciones} onChange={(e) => setFormularioOrden((actual) => ({ ...actual, observaciones: e.target.value }))} placeholder="Notas adicionales de la orden" style={{ ...estiloCampoProducto, resize: 'vertical' }} />
                   </label>
 
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
-                    <button type="submit" disabled={guardandoOrden || !proveedores.some((p) => p.activo) || !productos.some((p) => p.activo)} style={estiloBotonProducto}>
+                  <div className="ordenes-form-footer">
+                    <div className="ordenes-feedback">
+                      {mensajeOrden && <span className="ordenes-success">{mensajeOrden}</span>}
+                      {errorOrdenes && <span className="ordenes-error" role="alert">{errorOrdenes}</span>}
+                      {(!proveedores.some((p) => p.activo) || !productos.some((p) => p.activo)) && <span className="ordenes-hint">Necesitás al menos un proveedor activo y un producto activo.</span>}
+                    </div>
+                    <button type="submit" disabled={guardandoOrden || !proveedores.some((p) => p.activo) || !productos.some((p) => p.activo)} className="ordenes-submit">
                       {guardandoOrden ? 'Guardando...' : '+ Registrar orden'}
                     </button>
-                    {mensajeOrden && <span style={{ color: '#15803d', fontSize: '14px' }}>{mensajeOrden}</span>}
-                    {errorOrdenes && <span role="alert" style={{ color: '#dc2626', fontSize: '14px' }}>{errorOrdenes}</span>}
-                    {(!proveedores.some((p) => p.activo) || !productos.some((p) => p.activo)) && <span style={{ color: '#64748b', fontSize: '13px' }}>Necesitás al menos un proveedor activo y un producto activo.</span>}
                   </div>
                 </form>
               </section>
 
-              <section className="panel bottom-panel" style={{ padding: '24px' }}>
-                <div className="panel-heading">
+              <section className="panel ordenes-list-panel">
+                <div className="panel-heading ordenes-list-heading">
                   <div>
+                    <span className="ordenes-section-label">SEGUIMIENTO DE COMPRAS</span>
                     <h3>Órdenes registradas</h3>
-                    <p>{ordenes.length} orden(es) en el sistema</p>
+                    <p>Consultá las órdenes y actualizá su estado desde este listado.</p>
                   </div>
+                  <span className="ordenes-total">{ordenes.length} registros</span>
                 </div>
-                {errorOrdenes && <p role="alert" style={{ color: '#dc2626', marginBottom: '12px' }}>{errorOrdenes}</p>}
-                <div className="tabla-evolucion" style={{ overflowX: 'auto' }}>
-                  <table style={{ width: '100%', minWidth: '1050px', borderCollapse: 'collapse' }}>
-                    <thead><tr><th>ID</th><th>Proveedor</th><th>Fecha</th><th>Productos</th><th>Estado</th><th>Observaciones</th><th>Acciones</th></tr></thead>
+
+                {errorOrdenes && <p className="ordenes-error" role="alert">{errorOrdenes}</p>}
+
+                <div className="tabla-evolucion ordenes-table-wrap">
+                  <table className="ordenes-table">
+                    <thead>
+                      <tr>
+                        <th>ID</th><th>Proveedor</th><th>Fecha</th><th>Productos</th><th>Estado</th><th>Observaciones</th><th>Acciones</th>
+                      </tr>
+                    </thead>
                     <tbody>
                       {cargandoOrdenes ? (
-                        <tr><td colSpan={7} style={{ textAlign: 'center', padding: '20px' }}>Cargando órdenes...</td></tr>
+                        <tr><td colSpan={7} className="ordenes-empty">Cargando órdenes...</td></tr>
                       ) : ordenes.length === 0 ? (
-                        <tr><td colSpan={7} style={{ textAlign: 'center', padding: '20px' }}>Todavía no hay órdenes registradas. Creá la primera con el formulario de arriba.</td></tr>
+                        <tr><td colSpan={7} className="ordenes-empty">Todavía no hay órdenes registradas. Creá la primera con el formulario de arriba.</td></tr>
                       ) : ordenes.map((orden) => {
                         const proveedor = proveedores.find((p) => p.id === orden.proveedor_id)
                         return (
                           <tr key={orden.id}>
-                            <td>{orden.id}</td>
-                            <td>{proveedor?.nombre || `Proveedor #${orden.proveedor_id}`}</td>
+                            <td><span className="ordenes-id">#{orden.id}</span></td>
+                            <td><strong>{proveedor?.nombre || `Proveedor #${orden.proveedor_id}`}</strong></td>
                             <td>{orden.fecha}</td>
-                            <td>{orden.productos.map((linea) => {
-                              const producto = productos.find((p) => p.id === linea.producto_id)
-                              return <div key={linea.producto_id}>{producto?.nombre || `Producto #${linea.producto_id}`} · {linea.cantidad} × {linea.precio_unitario} {linea.moneda}</div>
-                            })}</td>
+                            <td className="ordenes-products-cell">
+                              {orden.productos.map((linea) => {
+                                const producto = productos.find((p) => p.id === linea.producto_id)
+                                return <div key={linea.producto_id}><strong>{producto?.nombre || `Producto #${linea.producto_id}`}</strong><span>{linea.cantidad} × {linea.precio_unitario} {linea.moneda}</span></div>
+                              })}
+                            </td>
                             <td>
-                              <select value={orden.estado} onChange={(e) => cambiarEstadoOrden(orden, e.target.value)} style={{ ...estiloCampoProducto, minWidth: '150px', padding: '7px' }}>
+                              <select aria-label={`Estado de la orden ${orden.id}`} value={orden.estado} onChange={(e) => cambiarEstadoOrden(orden, e.target.value)} className="ordenes-status-select" style={{ ...estiloCampoProducto, minWidth: '150px', padding: '7px' }}>
                                 {estadosOrden.map((estado) => <option key={estado} value={estado}>{estado}</option>)}
                               </select>
                             </td>
                             <td>{orden.observaciones || '—'}</td>
-                            <td><button type="button" onClick={() => eliminarOrden(orden.id)} style={{ ...estiloBotonProducto, background: '#fee2e2', color: '#b91c1c', padding: '8px 10px' }}>Eliminar</button></td>
+                            <td><button type="button" onClick={() => eliminarOrden(orden.id)} className="ordenes-delete">Eliminar</button></td>
                           </tr>
                         )
                       })}
